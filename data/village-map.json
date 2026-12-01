@@ -1,0 +1,46 @@
+{
+  "village": {
+    "name": "Sundarpur",
+    "district": "Pune, Maharashtra",
+    "lat": 18.52,
+    "lon": 73.86,
+    "width": 24,
+    "height": 16
+  },
+
+  "substation": { "x": 12, "y": 8 },
+
+  "roads": [
+    { "name": "Main Road",     "x1": 0,  "y1": 7, "x2": 23, "y2": 7 },
+    { "name": "Temple Road",   "x1": 11, "y1": 0, "x2": 11, "y2": 6 },
+    { "name": "Farm Road",     "x1": 6,  "y1": 8, "x2": 6,  "y2": 15 },
+    { "name": "Market Road",   "x1": 17, "y1": 8, "x2": 17, "y2": 15 }
+  ],
+
+  "features": [
+    { "name": "Village Pond",       "kind": "pond",  "x": 2,  "y": 1,  "w": 3, "h": 2 },
+    { "name": "Neem Grove",         "kind": "trees", "x": 19, "y": 0,  "w": 2, "h": 2 },
+    { "name": "Mango Orchard",      "kind": "trees", "x": 0,  "y": 13, "w": 2, "h": 2 },
+    { "name": "Sugarcane Field",    "kind": "field", "x": 19, "y": 10, "w": 4, "h": 3 },
+    { "name": "Wheat Field",        "kind": "field", "x": 8,  "y": 12, "w": 3, "h": 3 },
+    { "name": "Children's Park",    "kind": "park",  "x": 13, "y": 12, "w": 2, "h": 2 }
+  ],
+
+  "sources": [
+    { "name": "Rooftop Solar Farm",      "type": "Solar",   "x": 2,  "y": 10, "w": 3, "h": 2 },
+    { "name": "Hilltop Wind Turbine",    "type": "Wind",    "x": 23, "y": 1,  "w": 1, "h": 1 },
+    { "name": "Lithium Battery Bank",    "type": "Battery", "x": 13, "y": 8,  "w": 2, "h": 1 },
+    { "name": "Diesel Backup Generator", "type": "Diesel",  "x": 12, "y": 10, "w": 2, "h": 1 }
+  ],
+
+  "defaultBuildings": [
+    { "name": "City Hospital",      "type": "Hospital", "x": 14, "y": 3, "w": 2, "h": 2, "ratedKw": 30,
+      "notes": "24x7 emergency ward" },
+    { "name": "Government School",  "type": "School",   "x": 7,  "y": 3, "w": 3, "h": 2, "ratedKw": 25,
+      "notes": "Classes from 8:00 to 16:00" },
+    { "name": "Residential Colony", "type": "Home",     "x": 2,  "y": 4, "w": 3, "h": 2, "ratedKw": 45,
+      "notes": "About 60 homes" },
+    { "name": "Textile Factory",    "type": "Factory",  "x": 19, "y": 4, "w": 3, "h": 2, "ratedKw": 60,
+      "notes": "Day shift from 6:00 to 21:00" }
+  ]
+}

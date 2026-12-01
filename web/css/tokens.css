@@ -1,0 +1,163 @@
+/* =====================================================================
+   Utility Atlas design tokens.
+   Every colour, size and font used by the UI lives here as a CSS custom
+   property. Light ("paper") is the default; dark ("graphite") is applied
+   by [data-theme="dark"] on <html> (set by js/core/theme.js).
+   ===================================================================== */
+
+@font-face { font-family: "Libre Baskerville"; src: url("../fonts/libre-baskerville-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Libre Baskerville"; src: url("../fonts/libre-baskerville-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Libre Baskerville"; src: url("../fonts/libre-baskerville-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Almarai"; src: url("../fonts/almarai-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Almarai"; src: url("../fonts/almarai-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  /* ---- type families ---- */
+  --f-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --f-sans: "Almarai", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* ---- type scale (px, ~1.25 ratio, rounded to whole pixels) ---- */
+  --t-10: 10px;   /* mono micro labels */
+  --t-11: 11px;   /* mono metadata, units */
+  --t-12: 12px;   /* captions */
+  --t-13: 13px;   /* dense UI */
+  --t-14: 14px;   /* body / UI base */
+  --t-16: 16px;   /* lead text */
+  --t-20: 20px;   /* panel titles */
+  --t-26: 26px;   /* page titles */
+  --t-34: 34px;   /* key figures */
+  --t-48: 48px;   /* hero figure */
+  --t-64: 64px;   /* landing display */
+
+  /* ---- spacing scale (4 px base) ---- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  --radius: 2px;
+  --radius-2: 4px;
+  --hair: 1px;
+  --topbar-h: 56px;
+  --sidebar-w: 232px;
+  --sidebar-w-collapsed: 60px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* ---- LIGHT: paper ---- */
+  --paper: #F3F0E8;          /* page ground */
+  --panel: #FAF8F3;          /* raised sheet */
+  --panel-2: #EBE7DC;        /* sunken well / table header */
+  --panel-3: #E3DED1;        /* pressed */
+  --ink: #16181D;            /* primary text, 15.9:1 on paper */
+  --ink-2: #45474D;          /* secondary text, 8.6:1 */
+  --ink-3: #66676B;          /* tertiary text, 5.0:1 */
+  --ink-4: #8F8E89;          /* disabled / decoration only */
+  --rule: #D8D2C4;           /* hairlines */
+  --rule-2: #C6BEAC;         /* stronger hairline */
+  --rule-ink: #16181D;       /* heavy rule */
+  --focus: #2F5DA8;
+
+  --signal: #FF4F00;         /* International Orange: alarms / shedding fills */
+  --signal-ink: #B33A00;     /* the same hue darkened for text (5.3:1) */
+  --signal-wash: #FBE3D6;
+
+  --solar: #C08A1E;  --solar-ink: #7E5A10;  --solar-wash: #F3E6C6;
+  --wind: #2F5DA8;   --wind-ink: #284F8F;   --wind-wash: #DDE5F1;
+  --battery: #2E7A63; --battery-ink: #23604E; --battery-wash: #D6E7DF;
+  --diesel: #9E3B2B; --diesel-ink: #8A3324;  --diesel-wash: #F0DAD3;
+  --ok: #2E7A63;     --ok-ink: #23604E;      --ok-wash: #D6E7DF;
+  --warn: #B07A00;   --warn-ink: #7A5400;    --warn-wash: #F5E7C4;
+
+  /* priority: a single ink ramp (P1 darkest) */
+  --p1: #16181D; --p2: #4F5259; --p3: #8C8E93; --p4: #C3C2BC;
+
+  /* chart */
+  --grid: #E1DCD0;
+  --axis: #8F8E89;
+
+  /* map (topographic plan) */
+  --map-ground: #F1EDE2;
+  --map-field: #E7E2CB;
+  --map-field-hatch: #C9C08F;
+  --map-water: #CFDDE3;
+  --map-water-edge: #6F8FA0;
+  --map-tree: #9DB08A;
+  --map-tree-edge: #6E8460;
+  --map-park: #DCE3CB;
+  --map-contour: #C9AE8A;
+  --map-road: #FFFFFF;
+  --map-road-case: #B8AE98;
+  --map-road-centre: #D9CFB8;
+  --map-bldg: #D7CFC0;
+  --map-bldg-edge: #6A6458;
+  --map-bldg-shadow: rgba(60, 50, 30, .18);
+  --map-grid: rgba(22, 24, 29, .06);
+  --map-label: #2B2C30;
+  --map-halo: #F1EDE2;
+  --map-line: #16181D;
+  --night: rgba(25, 32, 52, 0);
+
+  --shadow-pop: 0 1px 0 rgba(22,24,29,.04), 0 8px 24px -8px rgba(22,24,29,.18);
+  --scrim: rgba(22, 24, 29, .32);
+
+  color-scheme: light;
+}
+
+/* ---- DARK: graphite ---- */
+:root[data-theme="dark"] {
+  --paper: #141516;
+  --panel: #1B1C1E;
+  --panel-2: #222326;
+  --panel-3: #2A2B2F;
+  --ink: #ECE8DF;            /* 15.2:1 on paper */
+  --ink-2: #BDB8AE;          /* 9.5:1 */
+  --ink-3: #8F8B84;          /* 5.4:1 */
+  --ink-4: #5E5C58;
+  --rule: #2D2E31;
+  --rule-2: #3D3F43;
+  --rule-ink: #ECE8DF;
+  --focus: #8AAAE6;
+
+  --signal: #FF5A14;
+  --signal-ink: #FF7A3D;
+  --signal-wash: #3A2219;
+
+  --solar: #D3A24A;  --solar-ink: #E0B566;  --solar-wash: #33291A;
+  --wind: #7D9FDB;   --wind-ink: #98B4E6;   --wind-wash: #1E2636;
+  --battery: #5AAE93; --battery-ink: #75C2A8; --battery-wash: #19302A;
+  --diesel: #CF6E5A; --diesel-ink: #E08876;  --diesel-wash: #36201C;
+  --ok: #5AAE93;     --ok-ink: #75C2A8;      --ok-wash: #19302A;
+  --warn: #D6A33A;   --warn-ink: #E2B65C;    --warn-wash: #33291A;
+
+  --p1: #ECE8DF; --p2: #B0ACA3; --p3: #77746F; --p4: #4A4946;
+
+  --grid: #26272A;
+  --axis: #6A6863;
+
+  /* Dark map: classic cartographic hues (water blue, vegetation green, fields ochre)
+     with lightness spaced in clear steps above the ground (CIELAB L* ~ 8 ground,
+     ~17 fields/park, ~21 water/roads, ~29 buildings/trees), so every land class
+     separates from the ground and labels stay above 10:1. */
+  --map-ground: #121416;
+  --map-field: #2B2A1A;
+  --map-field-hatch: #6B6638;
+  --map-water: #12334B;
+  --map-water-edge: #5A93B8;
+  --map-tree: #34523C;
+  --map-tree-edge: #6E9C78;
+  --map-park: #1D2E22;
+  --map-contour: #6A5740;
+  --map-road: #34373B;
+  --map-road-case: #5A5D63;
+  --map-road-centre: #777A80;
+  --map-bldg: #44474D;
+  --map-bldg-edge: #C9C4BA;
+  --map-bldg-shadow: rgba(0, 0, 0, .55);
+  --map-grid: rgba(236, 232, 223, .07);
+  --map-label: #F0ECE3;
+  --map-halo: #121416;
+  --map-line: #ECE8DF;
+
+  --shadow-pop: 0 1px 0 rgba(0,0,0,.3), 0 12px 32px -8px rgba(0,0,0,.6);
+  --scrim: rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}

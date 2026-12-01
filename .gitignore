@@ -1,0 +1,12 @@
+# Compiled classes (run.bat / run.sh rebuild them every time)
+out/
+
+# Database files, created and filled automatically on the first run
+data/db/
+
+# Private API keys - never commit them
+config/gemini.properties
+config/groq.properties
+
+# Compiled classes of the OOP console
+oop-console/out/

@@ -1,0 +1,55 @@
+/* =====================================================================
+   Page-specific pieces: single-line diagram, decision steps, lab, tables.
+   ===================================================================== */
+.skip-link:focus { position: fixed; left: 8px; top: 8px; width: auto; height: auto; clip: auto; padding: 8px 12px; background: var(--ink); color: var(--paper); z-index: 100; }
+.main { scroll-behavior: auto; }
+
+/* ---------- single-line diagram ---------- */
+.sld { width: 100%; overflow-x: auto; }
+.sld svg { display: block; width: 100%; height: auto; min-width: 760px; }
+.sld text { font-family: var(--f-mono); font-size: 10.5px; fill: var(--ink-3); }
+.sld .t-name { font-family: var(--f-sans); font-size: 13px; font-weight: 700; fill: var(--ink); }
+.sld .t-kw { font-family: var(--f-serif); font-size: 15px; fill: var(--ink); }
+.sld .bus { stroke: var(--ink); stroke-width: 5; }
+.sld .wire { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.sld .wire.is-dead { stroke: var(--ink-4); stroke-dasharray: 4 4; }
+.sld .flow { fill: none; stroke-width: 3; stroke-dasharray: 3 11; stroke-linecap: round; animation: vm-flow 1s linear infinite; }
+.sld .brk rect { fill: var(--ink); stroke: var(--ink); stroke-width: 1.5; }
+.sld .brk line { display: none; }
+.sld .brk.is-open rect { fill: var(--panel); stroke: var(--signal); }
+.sld .brk.is-open line { display: block; stroke: var(--signal); stroke-width: 2; }
+.sld .box { fill: var(--panel); stroke: var(--rule-2); }
+.sld .box.is-cut { fill: var(--signal-wash); stroke: var(--signal); }
+.sld .box.is-off { fill: var(--panel-2); stroke-dasharray: 3 3; }
+.sld .sym { fill: none; stroke-width: 1.6; }
+.sld .ctrl { fill: var(--ink); }
+.sld .ctrl-t { fill: var(--paper); font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em; }
+.sld .bar-bg { fill: var(--panel-3); }
+
+/* ---------- decision steps ---------- */
+.dsteps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dstep { padding: var(--s-5); border-right: 1px solid var(--rule); display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+.dstep:last-child { border-right: 0; }
+.dstep__n { display: flex; align-items: baseline; gap: var(--s-2); }
+.dstep__n b { font-family: var(--f-serif); font-size: 30px; font-weight: 400; line-height: 1; }
+.dstep h3 { font-family: var(--f-serif); font-size: var(--t-16); }
+.dstep table { width: 100%; border-collapse: collapse; font-size: var(--t-12); }
+.dstep td { padding: 5px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.dstep td.r { text-align: right; font-family: var(--f-mono); font-size: var(--t-11); white-space: nowrap; padding-left: 8px; }
+.dstep tr.tot td { border-bottom: 0; border-top: 1px solid var(--ink); font-weight: 700; }
+.dstep__note { font-size: var(--t-12); color: var(--ink-3); }
+@media (max-width: 1280px) { .dsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dstep:nth-child(2) { border-right: 0; } .dstep:nth-child(-n+2) { border-bottom: 1px solid var(--rule); } }
+
+/* ---------- lab ---------- */
+.lab-form { display: grid; gap: var(--s-4); }
+.cmp td.win { font-weight: 700; color: var(--ok-ink); }
+.cmp td.lose { color: var(--ink-3); }
+.explain { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+.searchbar { display: flex; gap: var(--s-2); align-items: center; padding: var(--s-3) var(--s-5); border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+.searchbar .input-wrap { width: 280px; }
+.drawer { border-top: 1px solid var(--rule); padding: var(--s-5); background: var(--paper); }
+.forecast-legend { padding: 0 var(--s-5) var(--s-3); }
+.shortcut-list { display: grid; grid-template-columns: auto 1fr; gap: 10px var(--s-5); font-size: var(--t-13); align-items: center; }
+.glossary dt { font-weight: 700; margin-top: var(--s-3); }
+.glossary dd { margin: 2px 0 0; color: var(--ink-2); font-size: var(--t-13); }
+.filter-seg { margin-left: auto; }
